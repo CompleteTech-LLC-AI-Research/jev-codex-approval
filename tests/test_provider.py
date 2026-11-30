@@ -5,7 +5,6 @@ import urllib.error
 from dataclasses import replace
 from unittest.mock import patch
 from jev_approval.provider import SystemOneProvider
-from jev_approval.config import Config
 from jev_approval.schema import ContractError, canonical
 from jev_approval.cli import run_review
 from jev_approval.daemon import remote_review
@@ -50,16 +49,14 @@ class ProviderTests(unittest.TestCase):
         transport=Opener(error=error);p.opener=transport
         with self.assertRaises(ContractError) as ctx:p.evaluate({})
         self.assertEqual(transport.calls,1);self.assertNotIn('PRIVATE_ERROR_BODY',str(ctx.exception))
-    def test_daemon_not_contacted_without_client_consent(self):
-        cfg=replace(config(),allow_remote_context=False,daemon_url='http://127.0.0.1:8766/review')
-        with patch('jev_approval.cli.remote_review') as remote:
-            answer=run_review(envelope().json(),cfg)
-        remote.assert_not_called();self.assertEqual(answer['decision'],'defer')
-    def test_daemon_not_contacted_in_off_mode(self):
-        cfg=replace(config(),mode='off',daemon_url='http://127.0.0.1:8766/review')
-        with patch('jev_approval.cli.remote_review') as remote:
-            answer=run_review(envelope().json(),cfg)
-        remote.assert_not_called();self.assertEqual(answer['decision'],'defer')
+    def test_off_or_unconsented_reviews_defer_without_contacting_daemon(self):
+        for settings in ({'mode': 'off'}, {'allow_remote_context': False}):
+            with self.subTest(settings=settings):
+                cfg = replace(config(), daemon_url='http://127.0.0.1:8766/review', **settings)
+                with patch('jev_approval.cli.remote_review') as remote:
+                    answer = run_review(envelope().json(), cfg)
+                remote.assert_not_called()
+                self.assertEqual(answer['decision'], 'defer')
     def test_daemon_request_binding_checked(self):
         answer=Engine(config(),FakeProvider(),audit_noop).review(envelope()).json()
         answer['snapshot_hash']='wrong'

@@ -26,10 +26,8 @@ def raw_response(overrides=None):
 class FakeProvider:
     def __init__(self, raw=None, failure=False):
         self.raw, self.failure, self.calls = raw or raw_response(), failure, 0
-        self.states=[]
     def evaluate(self,state):
         self.calls+=1
-        self.states.append(deepcopy(state))
         if self.failure:
             raise RuntimeError('private provider traceback must not leak')
         return deepcopy(self.raw)

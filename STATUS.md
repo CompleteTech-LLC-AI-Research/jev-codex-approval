@@ -16,7 +16,7 @@ On September 20, 2026, the Windows source-tree test run completed with 71 tests:
 - Scripted 24-case routing replay; every case matched its supplied expectation.
 - Fixture-based calibration report generation, explicitly not model calibration.
 
-The current authoritative test count and exact output are in `reports/unit-tests.txt`. The release manifest repeats the final count after all checks.
+The original package-build test count and output are in `reports/unit-tests.txt` and `RELEASE.json`.
 
 ## Written but not natively verified
 
