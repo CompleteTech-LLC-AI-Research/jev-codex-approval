@@ -1,7 +1,6 @@
 import unittest
 from dataclasses import replace
-from copy import deepcopy
-from jev_approval.engine import Engine, CircuitBreaker
+from jev_approval.engine import Engine
 from jev_approval.schema import Envelope, HAZARDS
 from .helpers import envelope, raw_response, FakeProvider, config, audit_noop
 
@@ -14,10 +13,13 @@ class EngineTests(unittest.TestCase):
         r=self.result();self.assertEqual(r.decision,'allow');self.assertEqual(r.candidate,'allow')
     def test_shadow_never_approves(self):
         r=self.result(cfg=replace(config(),mode='shadow'));self.assertEqual(r.decision,'defer');self.assertEqual(r.candidate,'allow')
-    def test_off_never_calls_provider(self):
-        p=FakeProvider();r=self.result(provider=p,cfg=replace(config(),mode='off'));self.assertEqual(p.calls,0)
-    def test_no_remote_consent(self):
-        p=FakeProvider();r=self.result(provider=p,cfg=replace(config(),allow_remote_context=False));self.assertEqual(p.calls,0)
+    def test_off_or_unconsented_reviews_defer_without_calling_provider(self):
+        for settings in ({'mode': 'off'}, {'allow_remote_context': False}):
+            with self.subTest(settings=settings):
+                provider = FakeProvider()
+                result = self.result(provider=provider, cfg=replace(config(), **settings))
+                self.assertEqual(result.decision, 'defer')
+                self.assertEqual(provider.calls, 0)
     def test_each_host_guard_forces_original_review(self):
         for key,value in {'context_complete':False,'mandatory_review':True,'fresh_review':True,
                           'retry':True,'escalated':True,'cancelled':True,'authorization_current':False}.items():

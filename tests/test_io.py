@@ -1,5 +1,4 @@
 from pathlib import Path
-from dataclasses import replace
 import importlib.util
 import json
 import os
@@ -64,18 +63,34 @@ class IOTests(unittest.TestCase):
     def test_daemon_rejects_weak_token(self):
         with self.assertRaises(ContractError):ApprovalServer(('127.0.0.1',0),Engine(config(),FakeProvider(),audit_noop),'short')
     def test_daemon_auth_and_bound_roundtrip(self):
-        s=ApprovalServer(('127.0.0.1',0),Engine(config(),FakeProvider(),audit_noop),'x'*40)
-        thread=threading.Thread(target=s.serve_forever,daemon=True);thread.start()
-        try:
-            url='http://127.0.0.1:'+str(s.server_address[1])+'/review'
-            request=urllib.request.Request(url,data=canonical(envelope().json()),headers={'Content-Type':'application/json'})
-            with self.assertRaises(urllib.error.HTTPError) as ctx:urllib.request.urlopen(request,timeout=2)
-            self.assertEqual(ctx.exception.code,401);ctx.exception.close()
-            request.add_header('Authorization','Bearer '+'x'*40)
-            with urllib.request.urlopen(request,timeout=2) as response:result=json.load(response)
-            self.assertEqual(result['decision'],'allow');self.assertEqual(result['request_id'],envelope().request_id)
-        finally:
-            s.shutdown();s.server_close();thread.join(timeout=2)
+        request_envelope = envelope()
+        token = 'x' * 40
+        engine = Engine(config(request_envelope), FakeProvider(), audit_noop)
+        with ApprovalServer(('127.0.0.1', 0), engine, token) as server:
+            thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.02}, daemon=True)
+            thread.start()
+            try:
+                opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+                url = f'http://127.0.0.1:{server.server_port}/review'
+                request = urllib.request.Request(url, data=canonical(request_envelope.json()),
+                                                 headers={'Content-Type': 'application/json'})
+                with self.assertRaises(urllib.error.HTTPError) as error:
+                    opener.open(request, timeout=2)
+                with error.exception as response:
+                    self.assertEqual(response.code, 401)
+
+                request.add_header('Authorization', 'Bearer ' + token)
+                with opener.open(request, timeout=2) as response:
+                    self.assertEqual(response.status, 200)
+                    result = json.load(response)
+                self.assertEqual(result['decision'], 'allow')
+                self.assertEqual(result['request_id'], request_envelope.request_id)
+                self.assertEqual(result['snapshot_hash'], request_envelope.snapshot_hash)
+                self.assertEqual(result['policy_hash'], request_envelope.policy_hash)
+            finally:
+                server.shutdown()
+                thread.join(timeout=2)
+
     def test_native_patcher_preserves_original_validation(self):
         spec=importlib.util.spec_from_file_location('install_native',ROOT/'scripts/install_native.py');module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
         sample='pub(in crate::guardian) struct PreparedApproval {\n}\n            PreparedApproval {\n}\n'+module.OLD_CALL+'\n// ORIGINAL_FRESHNESS_VALIDATION\n'
