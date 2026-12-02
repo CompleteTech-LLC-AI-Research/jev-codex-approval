@@ -1,0 +1,82 @@
+{
+ "outputs": {
+  "README.md": {
+   "bytes": 11435,
+   "fingerprint": "569153e31f49ea71d9c9f888f6e41518d9c1c792739b82629df033bd6db737ad",
+   "repository_id": 1378768490,
+   "sha256": "69258e82a5a528a32400de64580c4a52fe182ea3e732e82ce90c28f082182f4c",
+   "staged_description": {
+    "live_description_sha256": "82d3ba1ae4a6f157b5ac2d9f92cf34e9cfd3d4aac2b6d16c2ab9863e43fe07a3",
+    "sha256": "1c26e985ad66306ee2eb2f0a54e37b756494c740db311b57795ac2ec8f1f660c",
+    "text": "Run jev-codex-approval from its source and development instructions."
+   },
+   "tagline_sha256": "c526f2420106d408821002a7cab183d1f6238f136de779647b6f88b6f197e1e5"
+  },
+  "banner.png": {
+   "bytes": 62328,
+   "chips": [
+    {
+     "box": [
+      520,
+      257.9,
+      96.1,
+      38
+     ],
+     "kind": "key",
+     "source": "cli",
+     "text": "Python"
+    },
+    {
+     "box": [
+      628.1,
+      257.9,
+      122.8,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Runbooks"
+    },
+    {
+     "box": [
+      762.9,
+      257.9,
+      80.1,
+      38
+     ],
+     "kind": "attr",
+     "source": "cli",
+     "text": "Tests"
+    }
+   ],
+   "fingerprint": "f9d5a19c962a48279d69935d6b74721e97db472a82737003a0361c6724a1d74c",
+   "icon_source": "cli",
+   "px": [
+    1280,
+    360
+   ],
+   "repository_id": 1378768490,
+   "scale": 1,
+   "sha256": "323ad82ce26e143417032c267ecd99db3ab3b8054196724d865d1b0d225b472b",
+   "staged_description": {
+    "live_description_sha256": "82d3ba1ae4a6f157b5ac2d9f92cf34e9cfd3d4aac2b6d16c2ab9863e43fe07a3",
+    "sha256": "1c26e985ad66306ee2eb2f0a54e37b756494c740db311b57795ac2ec8f1f660c",
+    "text": "Run jev-codex-approval from its source and development instructions."
+   }
+  },
+  "card.svg": {
+   "bytes": 22184,
+   "fingerprint": "f9d5a19c962a48279d69935d6b74721e97db472a82737003a0361c6724a1d74c",
+   "repository_id": 1378768490,
+   "sha256": "74e2e33d4e40ec09421f92c8aaf9d6d64eade53a511c072b236529e45239ab86",
+   "staged_description": {
+    "live_description_sha256": "82d3ba1ae4a6f157b5ac2d9f92cf34e9cfd3d4aac2b6d16c2ab9863e43fe07a3",
+    "sha256": "1c26e985ad66306ee2eb2f0a54e37b756494c740db311b57795ac2ec8f1f660c",
+    "text": "Run jev-codex-approval from its source and development instructions."
+   }
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
