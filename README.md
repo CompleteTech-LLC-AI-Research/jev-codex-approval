@@ -15,7 +15,7 @@
 <!-- showcase:badges:start -->
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Type CLI tool](https://img.shields.io/badge/type-CLI%20tool-005ADD)
-![License MIT](https://img.shields.io/badge/License-MIT-14b8a6)
+[![License: MIT](https://img.shields.io/badge/License-MIT-14b8a6)](LICENSE)
 [![Tests](https://github.com/CompleteTech-LLC-AI-Research/jev-codex-approval/actions/workflows/python-tests.yml/badge.svg)](https://github.com/CompleteTech-LLC-AI-Research/jev-codex-approval/actions/workflows/python-tests.yml)
 <!-- showcase:badges:end -->
 
@@ -27,6 +27,8 @@
 </div>
 
 ---
+
+![Status: Experimental](https://img.shields.io/badge/Status-Experimental-a78bfa)
 
 ## About
 
