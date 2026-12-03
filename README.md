@@ -13,9 +13,9 @@
 # JEV × Codex
 
 <!-- showcase:badges:start -->
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-1E3A8A?logo=python&logoColor=white)
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![Type CLI tool](https://img.shields.io/badge/type-CLI%20tool-005ADD)
-![License MIT](https://img.shields.io/badge/license-MIT-64748B)
+![License MIT](https://img.shields.io/badge/License-MIT-14b8a6)
 [![Tests](https://github.com/CompleteTech-LLC-AI-Research/jev-codex-approval/actions/workflows/python-tests.yml/badge.svg)](https://github.com/CompleteTech-LLC-AI-Research/jev-codex-approval/actions/workflows/python-tests.yml)
 <!-- showcase:badges:end -->
 
